@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Webtoon kelompok 3</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; }
+    #konten img {
+      max-width: 500px;   
+      width: 100%;
+      margin: 10px auto;
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #f9f9f9;
+    }
+    #konten { margin: 20px auto; }
+  </style>
+</head>
+<body>
+  <h2 id="judul">Chapter 1</h2>
+
+  <label>Pilih Chapter: 
+    <select id="pilihChapter"></select>
+  </label>
+
+  <div id="konten"></div>
+  <button id="nextBtn">Next Chapter</button>
+
+  <script>
+    const chapters = {
+      1: ["11.png","12.png","13.png","14.png","15.png"],
+      2: ["21.png","22.png","23.png","24.png","25.png"],
+      3: ["31.png","32.png","33.png","34.png","35.png"]
+    };
+
+    let current = 1;
+    const judul = document.getElementById("judul");
+    const konten = document.getElementById("konten");
+    const pilihChapter = document.getElementById("pilihChapter");
+    const nextBtn = document.getElementById("nextBtn");
+
+    for(let c in chapters){
+      let opt=document.createElement("option");
+      opt.value=c; opt.textContent="Chapter "+c;
+      pilihChapter.appendChild(opt);
+    }
+
+    function loadChapter(num){
+      current=num;
+      judul.textContent="Chapter "+num;
+      pilihChapter.value=num;
+      konten.innerHTML="";
+      chapters[num].forEach(src=>{
+        let img=document.createElement("img");
+        img.src=src;
+        konten.appendChild(img);
+      });
+      nextBtn.style.display = chapters[num+1] ? "block" : "none";
+    }
+
+    pilihChapter.onchange = ()=> loadChapter(Number(pilihChapter.value));
+    nextBtn.onclick = ()=> loadChapter(current+1);
+
+    loadChapter(1);
+  </script>
+</body>
+</html>
